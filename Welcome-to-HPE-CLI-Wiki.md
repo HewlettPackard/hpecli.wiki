@@ -83,7 +83,13 @@ func addSubCommands(rootCmd *cobra.Command) {
 
 # Deciding verbs structure for new module
 
-Of course we'd like to have the HPECLI as complete as possible, but for now we are in a Proof-of-Concept phase so only a few verbs is enough to prove the point so we recommend to start simple with the following verbs:
+Of course we'd like to have the HPECLI as complete as possible, but for now we are in a Proof-of-Concept phase so only a few verbs is enough to prove the point so we recommend to start simple. As an example the following diagram represents the currently supported verbs:
+
+
+
+
+
+So the suggestion is to implement the following verbs:
 
 
 ## login
