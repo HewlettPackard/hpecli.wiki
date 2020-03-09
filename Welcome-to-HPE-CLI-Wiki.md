@@ -85,32 +85,25 @@ func addSubCommands(rootCmd *cobra.Command) {
 
 Of course we'd like to have the HPECLI as complete as possible, but for now we are in a Proof-of-Concept phase so only a few verbs is enough to prove the point so we recommend to start simple. As an example the following diagram represents the currently supported verbs:
 
-
-
-
+![coggle-hpecli](https://user-images.githubusercontent.com/11722750/76256335-0d674980-6250-11ea-86e9-9653ee43fb82.png)
 
 So the suggestion is to implement the following verbs:
-
 
 ## login
 
 With the following flags:
 
-- host
-This is a mandatory flag for setting up the API endpoint of the service we are connecting to
+-- host: This is a mandatory flag for setting up the API endpoint of the service we are connecting to
 
-- username
-This is a mandatory flag for a valid username at target endpoint
+-- username: This is a mandatory flag for a valid username at target endpoint
 
-- password
-This is an optional parameter for password of provided username. If not set, user will be prompted to enter password interactively. 
+-- password: This is an optional parameter for password of provided username. If not set, user will be prompted to enter password interactively. 
 
-- password-stdin
-This is an optional parameter for password of provided username. This allows password to be entered from stdin
+-- password-stdin: This is an optional parameter for password of provided username. This allows password to be entered from stdin
 
 ## get
 
-We need a few get commands
+We need a few get commands, make your call on which one makes the most sense. Information shall be returned in JSON.
 
 ## logout 
 
@@ -118,21 +111,68 @@ Terminate the session and remove the context from our stored contextes
  
 ## context 
 
+With the following flags:
+
+-- host
+This is an optional flag that specifies which host to change context to. If none is specified, you'll need to display the current host.
+
 ## help
 
+The help should be provided as part of the cobra verb implementation as shown in the example below. 
+
+```go
+func newLoginCommand() *cobra.Command {
+	var opts iloLoginOptions
+
+	var cmd = &cobra.Command{
+		Use:   "login",
+		Short: "Login to iLO: hpecli ilo login",
+		RunE: func(_ *cobra.Command, _ []string) error {
+			return runLogin(&opts)
+		},
+	}
+````
+
+Cobra will use this to display help automatically.
+
+```bash
+Didiers-Mac:~ lalli$ hpecli ilo --help
+Access to HPE iLO commands
+
+Usage:
+  hpecli ilo [command]
+
+Available Commands:
+  context     Chagne context to different ilo host
+  get         Get details from iLO
+  login       Login to iLO: hpecli ilo login
+  logout      Logout from ilo: hpecli ilo logout
+
+Flags:
+  -h, --help   help for ilo
+
+Global Flags:
+      --debug   enable debug logging
+
+Use "hpecli ilo [command] --help" for more information about a command.
+
+```
 # Developing your module
+
+You are now ready to code the body of the functions you have decided to implement. Having a Go language binding for you API is a plus. You can write a client interface to the API as shown in the OneView module.
 
 # Testing /  Quality rules
 
-- Need to implement GoTest modules for each function
-- Need to comply with SonarCloud/CircleCI rules (GoLang Lint)
+- You can run your commands with --debug to get full logging, don't hesitate to use logging throughout your code 
+- You will need to implement a test go file for each of your module
+- You will need to comply with SonarCloud/CircleCI rules (GoLang Lint)
 
 # Contributing back
 
-- Create branch
-- Push code to branch
-- Submit PR
-- Manage Code Owners and reviewers for the plugin
+Once you have tested your code locally, it's time to make it available. Using git you should: 
 
+- Create a new branch
+- Push your code to that branch
+- Submit a Pull Request to our master
 
-
+We will work with you to setup a code owner and code reviewers. They will automatically be notified when new updates to your module are proposed.
