@@ -3,7 +3,7 @@ This wiki is meant to provide details for additional teams to create "plugins" f
 
 > This is a working document, which we will refine as we onboard new plugins.
 
-# Prerequisite
+# Prerequisites
 
 ## GoLang
 
