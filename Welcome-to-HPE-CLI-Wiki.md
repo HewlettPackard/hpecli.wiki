@@ -7,7 +7,7 @@ This wiki is meant to provide details for additional teams to create "plugins" f
 
 ## GoLang
 
-HPECLI is built in Go, and is provided as a single executable file available for Windows, MacOS and Linux. This means that additional plugins have to be written in Go and a development environment has to be setup on your machine before you can continue.
+HPECLI is built in Go and is provided as a single executable file available for Windows, MacOS, and Linux. This means that additional plugins have to be written in Go and a development environment has to be set up on your machine before you can continue.
 
 Use the following procedure to get started with GoLang: https://golang.org/doc/install
 
@@ -19,17 +19,48 @@ We suggest using the following documentation if you are not familiar with Git ye
 
 ## Proxy settings
 
-If you are operating from behind a firewall, remember to set proxy configuration accordingly so that Go will be able to build HPECLI and fetch some of the packages it needs from Internet (GitHub)
+If you are operating from behind a firewall, remember to set proxy configuration accordingly so that Go will be able to build HPECLI and fetch some of the packages it needs from the Internet (GitHub)
 
 ## Other requirements
 
-We recommend using VisualStudio Code and its extension for GoLang (ms-vscode.go). This provides great support for GoLang development. Check it out on: https://code.visualstudio.com/. VisualStudio Code also provide native support for git commands, so you can basically do it all from VisualStudio Code.
+We recommend using VisualStudio Code and its extension for GoLang (ms-vscode.go). This provides great support for GoLang development. Check it out on https://code.visualstudio.com/. VisualStudio Code also provides native support for git commands, so you can basically do it all from VisualStudio Code.
 
 # Architecture of HPECLI
 
 ## Cobra
 
-TBD (Pramod?)
+[Cobra](https://github.com/spf13/cobra#overview) is both a library for creating powerful modern CLI applications as well as a program to generate applications and command files.
+
+The framework Cobra provides a generator that adds some boilerplate code for you. This is handy because now you can focus more on the logic of your CLI instead of figuring out how to parse flags.
+
+Cobra is built on a structure of commands, arguments & flags.
+
+Commands represent actions, Args are things and Flags are modifiers for those actions.
+
+The best applications will read like sentences when used. Users will know how to use the application because they will natively understand how to use it.
+
+The pattern to follow is APPNAME VERB NOUN --ADJECTIVE. or APPNAME COMMAND ARG --FLAG
+
+In the following example, oneview is a command, login is a subcommand and 'host' is a flag:
+
+``` bash
+hpe oneview login --host "host_name"
+
+```
+
+When you look inside the $GOPATH\go\src\hpecli\cmd\hpecli\main.go file, there’s a rootCmd to hold all the other top-level commands, this file is the starting point of execution.
+
+``` go
+	// create the root command.  It doesn't do anything but used to hold
+	// all of the other top-level commands
+	rootCmd := &cobra.Command{
+		Use:           "hpe",
+		Short:         "hpe cli for accessing various services",
+		SilenceErrors: true,
+		SilenceUsage:  true,
+	}
+```
+Here you can define how to use the HPE CLI, together with a short and a long description.
 
 ## Common services
 
@@ -44,7 +75,7 @@ TBD (Blaine?)
 
 # Getting started 
 
-The first step consists in getting the existing bits from GitHub so you can  build your own copy on your machine. Although you could use `fork` to do this, we recommend using `clone`. 
+The first step consists in getting the existing bits from GitHub so you can build your own copy on your machine. Although you could use `fork` to do this, we recommend using `clone`. 
 
 ```bash
 cd $GOPATH
@@ -63,7 +94,7 @@ hpe version
 
 # Creating a skeleton for the new package
 
-The easiest way to get start with a new plugin is to copy an existing one and rename it. 
+The easiest way to get started with a new plugin is to copy an existing one and rename it. 
 
 - Step 1 - From your $GOPATH\go\src\hpecli\pkg folder make a copy of the oneview folder and rename it to match your plugin name, say **newplugin**. Make sure that copy is in the same folder as the original
 
@@ -81,9 +112,9 @@ func addSubCommands(rootCmd *cobra.Command) {
 	)
 ```
 
-# Deciding verbs structure for new module
+# Deciding verbs structure for a new module
 
-Of course we'd like to have the HPECLI as complete as possible, but for now we are in a Proof-of-Concept phase so only a few verbs is enough to prove the point so we recommend to start simple. As an example the following diagram represents the currently supported verbs:
+Of course, we'd like to have the HPECLI as complete as possible, but for now, we are in a Proof-of-Concept phase so only a few verbs are enough to prove the point so we recommend starting simple. As an example the following diagram represents the currently supported verbs:
 
 ![coggle-hpecli](https://user-images.githubusercontent.com/11722750/76256335-0d674980-6250-11ea-86e9-9653ee43fb82.png)
 
@@ -95,11 +126,11 @@ With the following flags:
 
 -- host: This is a mandatory flag for setting up the API endpoint of the service we are connecting to
 
--- username: This is a mandatory flag for a valid username at target endpoint
+-- username: This is a mandatory flag for a valid username at the target endpoint
 
--- password: This is an optional parameter for password of provided username. If not set, user will be prompted to enter password interactively. 
+-- password: This is an optional parameter for the password of the provided username. If not set, the user will be prompted to enter the password interactively. 
 
--- password-stdin: This is an optional parameter for password of provided username. This allows password to be entered from stdin
+-- password-stdin: This is an optional parameter for the password of provided username. This allows the password to be entered from stdin
 
 ## get
 
@@ -107,7 +138,7 @@ We need a few get commands, make your call on which one makes the most sense. In
 
 ## logout 
 
-Terminate the session and remove the context from our stored contextes
+Terminate the session and remove the context from our stored contexts
  
 ## context 
 
@@ -143,7 +174,7 @@ Usage:
   hpecli ilo [command]
 
 Available Commands:
-  context     Chagne context to different ilo host
+  context     Change context to different ilo host
   get         Get details from iLO
   login       Login to iLO: hpecli ilo login
   logout      Logout from ilo: hpecli ilo logout
@@ -159,12 +190,12 @@ Use "hpecli ilo [command] --help" for more information about a command.
 ```
 # Developing your module
 
-You are now ready to code the body of the functions you have decided to implement. Having a Go language binding for you API is a plus. You can write a client interface to the API as shown in the OneView module.
+You are now ready to code the body of the functions you have decided to implement. Having a Go language binding for your API is a plus. You can write a client interface to the API as shown in the OneView module.
 
 # Testing /  Quality rules
 
 - You can run your commands with --debug to get full logging, don't hesitate to use logging throughout your code 
-- You will need to implement a test go file for each of your module
+- You will need to implement a test go file for each of your modules
 - You will need to comply with SonarCloud/CircleCI rules (GoLang Lint)
 
 # Contributing back
@@ -175,4 +206,4 @@ Once you have tested your code locally, it's time to make it available. Using gi
 - Push your code to that branch
 - Submit a Pull Request to our master
 
-We will work with you to setup a code owner and code reviewers. They will automatically be notified when new updates to your module are proposed.
+We will work with you to set up a code owner and code reviewers. They will automatically be notified when new updates to your module are proposed.
