@@ -116,7 +116,8 @@ func addSubCommands(rootCmd *cobra.Command) {
 
 Of course, we'd like to have the HPECLI as complete as possible, but for now, we are in a Proof-of-Concept phase so only a few verbs are enough to prove the point so we recommend starting simple. As an example the following diagram represents the currently supported verbs:
 
-![coggle-hpecli](https://user-images.githubusercontent.com/11722750/76256335-0d674980-6250-11ea-86e9-9653ee43fb82.png)
+![image](https://user-images.githubusercontent.com/11722750/76506653-cba2f280-644b-11ea-8f89-b88bd32812e5.png)
+
 
 So the suggestion is to implement the following verbs:
 
