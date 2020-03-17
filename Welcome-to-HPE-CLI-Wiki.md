@@ -64,14 +64,31 @@ Here you can define how to use the HPE CLI, together with a short and a long des
 
 ## Common services
 
-TBD (Blaine?)
+### Logging
+[Logrus](https://github.com/sirupsen/logrus) is used to provide console logging for the application.  The application doesn't log to a separate debug log file.
+Modules should log their intended content as INFO messages.  All INFO messages are directed to stdout.  Any other log levels are directed to stderr.
 
-1. logging
-2. updating
-3. contexting 
-4. db
-5. Analytics
-6. password input
+### Updating
+The CLI core has the ability to detect and update itself to newer versions.  Individual modules shouldn't need to do anything specific.
+
+
+### DB
+The CLI core has a key/value store DB that is available for any modules to use.  The data is persisted in a file in the users home directory.   The interface to the DB is fairly simple and includes GET, PUT, DELETE methods.
+In order to avoid conflicts between modules, it is desirable to have modules have a consistent prefix for the keys.  For example, the OneView module can use "ov", the iLO module use "ilo", etc.  New modules should use a unique prefix.
+
+### Context
+Many of the modules use a context to abstract details of interacting with the DB directly.  Modules can then simply use the context, and the context handles the details of putting and retrieving values from the database in the most useful form.  The use of a context is not required, but may be helpful.
+
+### Analytics
+Stay Tuned...
+
+### Password Input
+Existing modules provide several ways to collect passwords from users to log in to the remote service.  Individual modules can provide options they feel are appropriate.  The core has the ability to retrieve passwords from the console without echoing back to the user (so the password isn't printed to the screen).
+These are implemented in the [password package](https://github.com/HewlettPackard/hpecli/blob/master/internal/platform/password/read.go).
+Example usage for iLO would be:
+```password.Read(&opts.password, opts.passwordStdin, "ilo password: ")```
+More details here: [https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go](https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go)
+
 
 # Getting started 
 
