@@ -89,6 +89,9 @@ Example usage for iLO would be:
 ```password.Read(&opts.password, opts.passwordStdin, "ilo password: ")```
 More details here: [https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go](https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go)
 
+### Command line completion
+
+Command line completion is provided by the Cobra platform. We have added a command `hpecli completion` to generate the command completion script which will add hpecli command completion to bash
 
 # Getting started 
 
