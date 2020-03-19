@@ -101,7 +101,7 @@ The first step consists in getting the existing bits from GitHub so you can buil
 cd $GOPATH
 cd go/src
 git clone https://github.com/HewlettPackard/hpecli.git
-cd /cmd/hpecli
+cd hpecli/cmd/hpecli
 go install
 ````
 
