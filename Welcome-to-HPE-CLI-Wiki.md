@@ -136,7 +136,7 @@ func addSubCommands(rootCmd *cobra.Command) {
 
 Of course, we'd like to have the HPECLI as complete as possible, but for now, we are in a Proof-of-Concept phase so only a few verbs are enough to prove the point so we recommend starting simple. As an example the following diagram represents the currently supported verbs:
 
-![image](https://user-images.githubusercontent.com/11722750/77012600-8ceeca00-696e-11ea-97b5-a41249134e57.png)
+![image](https://user-images.githubusercontent.com/11722750/78375466-1dfbad00-75cd-11ea-9608-abbaf76f25b6.png)
 
 So the suggestion is to implement the following verbs:
 
