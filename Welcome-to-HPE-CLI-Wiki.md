@@ -111,17 +111,15 @@ git remote -v
 You should now have 2 remote named origin and 2 remote named upstream pointing to the original hpecli repo. You can now build you private copy.
 
 ```bash
-cd hpecli/cmd/hpecli
-go build -o hpe
+cd hpecli
+./build.sh
 ````
-
-You can also you the `build` command from the main hpecli folder
 
 If you have been successful, you should be able to run the following commands:
 
 ```bash
-hpe --help
-hpe version
+./hpe --help
+./hpe version
 ```
 
 # Creating a skeleton for the new package
