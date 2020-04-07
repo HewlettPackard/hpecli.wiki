@@ -91,7 +91,7 @@ More details here: [https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo
 
 ### Command line completion
 
-Command line completion is provided by the Cobra platform. We have added a command `hpecli completion` to generate the command completion script which will add hpecli command completion to bash
+Command line completion is provided by the Cobra platform. We have added a command `hpe completion` to generate the command completion script which will add hpe CLI command completion to bash
 
 # Getting started 
 
@@ -177,7 +177,7 @@ func newLoginCommand() *cobra.Command {
 
 	var cmd = &cobra.Command{
 		Use:   "login",
-		Short: "Login to iLO: hpecli ilo login",
+		Short: "Login to iLO",
 		RunE: func(_ *cobra.Command, _ []string) error {
 			return runLogin(&opts)
 		},
@@ -187,17 +187,17 @@ func newLoginCommand() *cobra.Command {
 Cobra will use this to display help automatically.
 
 ```bash
-Didiers-Mac:~ lalli$ hpecli ilo --help
+Didiers-Mac:~ lalli$ hpe ilo --help
 Access to HPE iLO commands
 
 Usage:
-  hpecli ilo [command]
+  hpe ilo [command]
 
 Available Commands:
-  context     Change context to different ilo host
+  context     Change context to different HPE iLO host
   get         Get details from iLO
-  login       Login to iLO: hpecli ilo login
-  logout      Logout from ilo: hpecli ilo logout
+  login       Login to iLO
+  logout      Logout from iLO
 
 Flags:
   -h, --help   help for ilo
@@ -205,7 +205,7 @@ Flags:
 Global Flags:
       --debug   enable debug logging
 
-Use "hpecli ilo [command] --help" for more information about a command.
+Use "hpe ilo [command] --help" for more information about a command.
 
 ```
 # Developing your module
