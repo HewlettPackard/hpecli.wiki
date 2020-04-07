@@ -71,7 +71,6 @@ Modules should log their intended content as INFO messages.  All INFO messages a
 ### Updating
 The CLI core has the ability to detect and update itself to newer versions.  Individual modules shouldn't need to do anything specific.
 
-
 ### DB
 The CLI core has a key/value store DB that is available for any modules to use.  The data is persisted in a file in the users home directory.   The interface to the DB is fairly simple and includes GET, PUT, DELETE methods.
 In order to avoid conflicts between modules, it is desirable to have modules have a consistent prefix for the keys.  For example, the OneView module can use "ov", the iLO module use "ilo", etc.  New modules should use a unique prefix.
@@ -90,20 +89,33 @@ Example usage for iLO would be:
 More details here: [https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go](https://github.com/HewlettPackard/hpecli/blob/master/pkg/ilo/login.go)
 
 ### Command line completion
-
 Command line completion is provided by the Cobra platform. We have added a command `hpe completion` to generate the command completion script which will add hpe CLI command completion to bash
 
 # Getting started 
 
-The first step consists in getting the existing bits from GitHub so you can build your own copy on your machine. Although you could use `fork` to do this, we recommend using `clone`. 
+In order to best contribute to the hpe CLI we recommend to fork the hpecli repo into your own Github account using the fork button in the upper right corner of the https://github.com/HewlettPackard/hpecli repo. Once you have your own copy of the repository, clone it locally:
 
 ```bash
 cd $GOPATH
 cd go/src
-git clone https://github.com/HewlettPackard/hpecli.git
-cd hpecli/cmd/hpecli
-go install
+git clone https://github.com/<YourAccount>/hpecli.git
 ````
+
+Make sure you also add the original remote repo as an additional remote (traditionally called “upstream”) as shown below:
+
+```bash
+git remote add upstream https://github.com/HewlettPackard/hpecli.git
+git remote -v
+```
+
+You should now have 2 remote named origin and 2 remote named upstream pointing to the original hpecli repo. You can now build you private copy.
+
+```bash
+cd hpecli/cmd/hpecli
+go build -o hpe
+````
+
+You can also you the `build` command from the main hpecli folder
 
 If you have been successful, you should be able to run the following commands:
 
@@ -223,7 +235,6 @@ You are now ready to code the body of the functions you have decided to implemen
 Once you have tested your code locally, it's time to make it available. Using git you should: 
 
 - Create a new branch
-- Push your code to that branch
-- Submit a Pull Request to our master
+- commit your code to that branch in your local repo
+- Submit a Pull Request to the hpecli repo
 
-We will work with you to set up a code owner and code reviewers. They will automatically be notified when new updates to your module are proposed.
